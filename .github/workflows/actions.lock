@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
+        - 'aetos382/actions@v1.0.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -17,3 +18,8 @@ dependencies:
         commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
+    'aetos382/actions@v1.0.0':
+        ref: 'v1.0.0'
+        commit: 'sha1-b83de17b4dd156f22a1407f365a1961522ec7ada'
+        owner_id: 2569664
+        repo_id: 1491005251

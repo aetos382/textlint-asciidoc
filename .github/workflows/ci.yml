@@ -77,16 +77,18 @@ jobs:
           fi
 
   # branch ruleset で要求するステータスチェック。マトリクスの値が変わってもチェック名が変わらないよう、test の全ジョブ、renovate-config、actions-lock の結果をここで束ねる。
-  # ジョブを足したら needs と下の条件にも足す。足し忘れると、そのジョブは失敗してもマージを止めない。
+  # ジョブを足したら needs にも足す。足し忘れると ci-passed action が失敗する。
   # ジョブ ID は変えない。ruleset がこの名前で参照している。
   ci-passed:
+    # 依存するジョブが失敗すると、既定ではこのジョブは skipped になる。skipped は必須チェックを
+    # 通ってしまうので、always() で必ず実行して、action で失敗させる。
     if: always()
     needs: [test, renovate-config, actions-lock]
     runs-on: ubuntu-latest
+    permissions:
+      # action がこのワークフローのファイルを API で読むのに使う。
+      contents: read
     steps:
-      - if: needs.test.result != 'success' || needs.renovate-config.result != 'success' || needs.actions-lock.result != 'success'
-        run: |
-          echo "test の結果: ${{ needs.test.result }}"
-          echo "renovate-config の結果: ${{ needs.renovate-config.result }}"
-          echo "actions-lock の結果: ${{ needs.actions-lock.result }}"
-          exit 1
+      - uses: aetos382/actions/ci-passed@v1.0.0
+        with:
+          needs: ${{ toJSON(needs) }}

@@ -55,7 +55,7 @@
     "prettier": "3.10.3",
     "textlint": "16.1.4",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   }
 }

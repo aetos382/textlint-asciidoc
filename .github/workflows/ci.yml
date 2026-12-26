@@ -89,6 +89,6 @@ jobs:
       # action がこのワークフローのファイルを API で読むのに使う。
       contents: read
     steps:
-      - uses: aetos382/actions/ci-passed@v1.0.0
+      - uses: aetos382/actions/ci-passed@v1.3.0
         with:
           needs: ${{ toJSON(needs) }}

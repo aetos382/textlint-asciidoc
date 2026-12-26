@@ -47,13 +47,13 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@textlint/ast-tester": "16.1.4",
-    "@textlint/kernel": "16.1.4",
+    "@textlint/ast-tester": "16.2.0",
+    "@textlint/kernel": "16.2.0",
     "@types/node": "22.20.8",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "prettier": "3.10.3",
-    "textlint": "16.1.4",
+    "textlint": "16.2.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
